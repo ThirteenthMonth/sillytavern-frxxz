@@ -8,6 +8,8 @@
 <script src="https://unpkg.com/dexie/dist/dexie.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/leancloud-storage/dist/av-min.js"></script>
 <style>
+/* ===================== 全局样式与资源引入 ===================== */
+/* 以下部分定义了页面的主题字体、变量和基础布局，确保整体美术风格一致 */
 @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap');
@@ -16,6 +18,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Zhi+Mang+Xing&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 
+/* 全局CSS变量：控制整体配色、尺寸以及面板缩放等参数 */
 :root {
     --panel-scale: 1.0;
     --ai-font-size: 1.05em;
@@ -45,6 +48,7 @@
     --chat-bg-size: cover;
 }
 
+/* 页面主体设置：背景、字体以及居中展示面板的布局 */
 body {
     background-color: #1a1a1a;
     color: #e0e0e0;
@@ -72,6 +76,7 @@ body.show-background-fully .log-entry {
     transition: opacity 0.1s ease-in-out;
 }
 
+/* 开场动画区域：用于展示加载时的过场视频和操作按钮 */
 #splash-screen {
     position: fixed;
     top: 0;
@@ -120,12 +125,14 @@ body.show-background-fully .log-entry {
     color: #ccc;
 }
 
+/* 开场按钮容器：放置开始体验等主要操作按钮 */
 #splash-buttons {
     margin-top: 40px;
     display: flex;
     gap: 20px;
 }
 
+/* 开场按钮样式：金色边框搭配透明背景，符合仙侠主题 */
 .splash-btn {
     padding: 12px 30px;
     font-size: 1.2em;
@@ -154,6 +161,7 @@ body.show-background-fully .log-entry {
     box-shadow: none;
 }
 
+/* 开场角落按钮：提供快速入口，例如导入导出、设置等 */
 .splash-corner-btn {
     position: fixed;
     width: 50px;
@@ -179,6 +187,7 @@ body.show-background-fully .log-entry {
 #splash-settings-btn { bottom: 30px; left: 30px; }
 #splash-refresh-btn { top: 30px; left: 30px; } 
 
+/* 主面板布局：包含左中右三个主要区域，呈现修仙面板 */
 .cultivation-panel {
     display: flex;
     width: 100%;
@@ -195,19 +204,23 @@ body.show-background-fully .log-entry {
     position: relative;
 }
 
+/* 三大面板区域：左侧信息、中央日志、右侧操作控制 */
 .left-pane, .right-pane, .center-pane { transition: border-color 0.4s ease; }
 .left-pane { width: 280px; flex-shrink: 0; padding: 20px; display: flex; flex-direction: column; overflow-y: auto; }
 .right-pane { width: 220px; flex-shrink: 0; padding: 20px; display: flex; flex-direction: column; justify-content: flex-start; }
 .right-pane .panel-controls { overflow-y: auto; flex-grow: 1; display: flex; flex-direction: column; gap: 15px; }
 .center-pane { flex-grow: 1; padding: 20px; border-left: 1px solid #5a4e3c; border-right: 1px solid #5a4e3c; display: flex; flex-direction: column; position: relative; }
 
+/* 面板内容区块：标题与容器的统一样式 */
 .pane-section { margin-bottom: 20px; }
 .pane-section h3 { color: #ffd700; font-size: 1.1em; margin-top: 0; margin-bottom: 15px; padding-bottom: 5px; border-bottom: 1px solid #8c7853; font-weight: 700; transition: color 0.4s ease, border-color 0.4s ease; }
 #inventory-section h3 { cursor: pointer; }
 #inventory-section h3:hover { color: #fff; }
 
+/* 时间地点显示框：展示当前修行者所处的时空信息 */
 #time-location-display { width: 100%; background-color: rgba(0, 0, 0, 0.3); border: 1px solid #8c7853; color: #e0e0e0; padding: 10px; border-radius: 4px; font-family: inherit; font-size: 0.9em; box-sizing: border-box; min-height: 40px; }
 
+/* 人物立绘区域：用于展示当前角色或自定义头像 */
 #character-display { position: relative; display: flex; justify-content: center; align-items: center; height: 180px; background-color: rgba(0, 0, 0, 0.2); border-radius: 4px; border: 1px dashed #5a4e3c; padding: 10px; transition: background-color 0.4s ease, border-color 0.4s ease; cursor: pointer; }
 #character-display:hover { border-color: #ffd700; box-shadow: 0 0 10px rgba(255, 215, 0, 0.3); }
 #cultivation-avatar, #custom-avatar-img { max-width: 100%; max-height: 100%; object-fit: contain; }
@@ -220,6 +233,7 @@ body.show-background-fully .log-entry {
 .attr-bonus { color: #66bb6a; }
 .attr-penalty { color: #e57373; }
 
+/* 背包物品栅格：以自适应列展示各类装备和道具 */
 .inventory-grid-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(65px, 1fr)); gap: 10px; max-height: 250px; overflow-y: auto; padding-right: 5px; }
 .inventory-slot { aspect-ratio: 1; background: rgba(0,0,0,0.2); border: 1px solid #5a4e3c; border-radius: 4px; position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 5px; cursor: pointer; transition: all 0.2s; }
 .inventory-slot:hover { border-color: #ffd700; background: rgba(255, 215, 0, 0.05); }
@@ -227,6 +241,7 @@ body.show-background-fully .log-entry {
 .inventory-slot-name { font-size: 0.75em; color: #e0e0e0; text-align: center; word-break: break-all; }
 .inventory-slot-quantity { position: absolute; bottom: 2px; right: 4px; font-size: 0.7em; color: #ffd700; background: rgba(0,0,0,0.6); padding: 0 4px; border-radius: 4px; }
 
+/* 通用删除按钮：用于移除背包、技能等元素 */
 .item-delete-btn {
     position: absolute;
     top: 2px;
@@ -263,6 +278,7 @@ body.show-background-fully .log-entry {
     width: 24px; height: 24px; font-size: 12px;
 }
 
+/* 日志展示区域：包含背景层与主要内容滚动区域 */
 #chat-view { display: flex; flex-direction: column; height: 100%; position: relative; }
 #main-content-wrapper { flex-grow: 1; border: 1px solid #5a4e3c; border-radius: 4px; position: relative; overflow: hidden; }
 #chat-background-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; background-size: var(--chat-bg-size); background-position: center; background-repeat: no-repeat; transition: all 0.3s ease; }
@@ -277,6 +293,7 @@ body.show-background-fully .log-entry {
     font-family: var(--chat-font-family);
     background-color: var(--center-pane-bg);
 }
+/* 日志条目样式：区分玩家、AI、系统等不同来源的显示风格 */
 .log-entry { margin-bottom: 0; padding: 5px 10px 24px 10px; border-radius: 4px; white-space: pre-wrap; position: relative; user-select: text; background-color: transparent; }
 .log-entry:not(:last-child)::after { content: ''; position: absolute; bottom: 12px; left: 5%; right: 5%; height: 1px; background: linear-gradient(to right, rgba(var(--separator-rgb), 0), rgba(var(--separator-rgb), 0.6), rgba(var(--separator-rgb), 0)); z-index: 1; }
 .log-entry:not(:last-child)::before { content: '◆'; position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); color: var(--separator-color); background-color: var(--center-pane-bg); padding: 0 10px; z-index: 2; font-size: 12px; }
@@ -307,6 +324,7 @@ body.show-background-fully .log-entry {
 .collapsible-content .log-entry { margin-left: -10px; margin-right: -10px; }
 
 
+/* 发送区域：输入框与快捷操作按钮 */
 .message-sender-area { display: flex; margin-top: 15px; gap: 10px; position: relative; align-items: flex-end; }
 #peek-background-btn {
     flex-shrink: 0;
@@ -385,6 +403,7 @@ body.show-background-fully .log-entry {
 #branch-toggle-btn.hidden {
     display: none;
 }
+/* 分支剧情选择弹窗：贴近输入框底部显示选项 */
 #branching-options-overlay {
     align-items: flex-end;
     padding-bottom: 60px; /* Space for input area */
@@ -3020,8 +3039,10 @@ text-overflow: ellipsis;
 
 </style>
 </head>
+<!-- 页面主体开始：包含开场界面、各类弹窗以及修仙面板 -->
 <body class="theme-night">
 
+<!-- 开场闪屏：展示视频背景与主操作按钮 -->
 <div id="splash-screen">
 <video id="splash-video-bg" src="https://s3plus.meituan.net/opapisdk/op_ticket_885190757_1752805008624_qdqqd_3tw59r.mp4" autoplay loop muted playsinline></video>
 <div id="splash-content">
@@ -3038,6 +3059,7 @@ text-overflow: ellipsis;
 <button id="splash-refresh-btn" class="splash-corner-btn" title="刷新背景"><i class="fas fa-sync-alt"></i></button>
 </div>
 
+<!-- 开场导入导出菜单 -->
 <div id="splash-io-menu-overlay" class="overlay">
 <div id="splash-io-menu-modal" class="modal">
 <button class="modal-close-btn">&times;</button>
@@ -3052,6 +3074,7 @@ text-overflow: ellipsis;
 </div>
 </div>
 
+<!-- 创意工坊弹窗：管理与下载社区内容 -->
 <div id="workshop-overlay" class="overlay">
 <div id="workshop-modal" class="modal">
 <button class="modal-close-btn">&times;</button>
@@ -3101,6 +3124,7 @@ text-overflow: ellipsis;
 </div>
 
 
+<!-- 创意工坊列表视图：展示选定分类的作品 -->
 <div id="workshop-list-view" class="hidden">
 <button id="back-to-workshop-main-btn" class="major-action-button" style="margin-bottom: 15px; width: auto; align-self: flex-start;"><i class="fas fa-arrow-left"></i> 返回</button>
 <h4 id="workshop-list-title"></h4>
@@ -3122,6 +3146,7 @@ text-overflow: ellipsis;
 </div>
 </div>
 
+<!-- 世界地图弹窗：查看全局地理信息 -->
 <div id="world-map-overlay" class="overlay">
 <div id="world-map-modal" class="modal">
     <div class="map-modal-header">
@@ -3143,6 +3168,7 @@ text-overflow: ellipsis;
 </div>
 </div>
 
+<!-- 出生点选择弹窗：允许玩家在地图上选择出生地 -->
 <div id="map-selection-overlay" class="overlay">
 <div id="map-selection-modal" class="modal">
     <div class="map-modal-header">
@@ -3162,6 +3188,7 @@ text-overflow: ellipsis;
 </div>
 </div>
 
+<!-- 角色制作器：自定义角色模板及好感度阶段 -->
 <div id="character-creator-overlay" class="overlay">
 <div id="character-creator-modal" class="modal">
     <button class="modal-close-btn">&times;</button>
@@ -3186,6 +3213,7 @@ text-overflow: ellipsis;
 </div>
 </div>
 
+<!-- 彩蛋小游戏：恐龙跳跃 -->
 <div id="dino-game-overlay" class="overlay">
 <div id="dino-game-container">
     <canvas id="dino-game-canvas"></canvas>
@@ -3197,6 +3225,7 @@ text-overflow: ellipsis;
 </div>
 </div>
 
+<!-- 成就展示弹窗 -->
 <div id="achievement-overlay" class="overlay">
 <div id="achievement-modal" class="modal">
     <button class="modal-close-btn">&times;</button>
@@ -3942,8 +3971,10 @@ text-overflow: ellipsis;
 </div>
 </div>
 
+<!-- 修仙主面板：呈现左中右三大区域及其功能 -->
 <div class="cultivation-panel hidden">
 <div class="mobile-pane-overlay"></div>
+<!-- 左侧面板：展示角色状态、属性与储物袋 -->
 <div class="left-pane">
     <div class="pane-section" id="time-location-section"><h3>天时地利</h3><div id="time-location-display"></div></div>
     <div class="pane-section" id="character-section"><h3>个人信息</h3>
@@ -3957,6 +3988,7 @@ text-overflow: ellipsis;
     <button id="open-command-queue-btn" class="major-action-button"><i class="fas fa-list-ul"></i> 行为指令集</button>
 </div>
 
+<!-- 中央面板：用于显示互动日志与输入区域 -->
 <div class="center-pane">
     <div class="mobile-header">
         <button id="mobile-toggle-left"><i class="fas fa-user-circle"></i></button>
@@ -3969,6 +4001,7 @@ text-overflow: ellipsis;
             <div id="chat-background-layer"></div>
             <div id="main-content-area"></div>
         </div>
+        <!-- 悬浮快捷球：可触发炼器、炼丹等特殊操作 -->
         <div id="fab-container">
             <div id="fab-ball"><i class="fas fa-gavel"></i></div>
             <div id="fab-menu">
@@ -3985,6 +4018,7 @@ text-overflow: ellipsis;
         </div>
         <div id="fab-shortcut-menu" class="hidden"></div>
         <button id="scroll-to-bottom-btn" class="control-button hidden" title="回到底部"><i class="fas fa-arrow-down"></i></button>
+        <!-- 信息输入区域：玩家在此输入行为或想法 -->
         <div class="message-sender-area">
             <button id="branch-toggle-btn" class="hidden"><i class="fas fa-chevron-up arrow"></i></button>
             <button id="peek-background-btn" title="偷看背景"><i class="fas fa-eye"></i></button>
@@ -3993,6 +4027,7 @@ text-overflow: ellipsis;
             <span id="action-queue-indicator">!</span>
         </div>
     </div>
+    <!-- 存档管理视图：用于选择、导入导出玩家存档 -->
     <div id="archive-selection-view" class="log-management-view hidden">
         <h3>人生记录 · 存档选择</h3>
         <div id="archive-list"></div>
@@ -4006,6 +4041,7 @@ text-overflow: ellipsis;
 <button id="back-to-chat-from-archives-button" class="major-action-button full-width"><i class="fas fa-arrow-left"></i> 返回</button>
 </div>
     </div>
+    <!-- 记录查看视图：浏览历史日志详情 -->
     <div id="log-viewer-view" class="log-management-view hidden">
         <div class="log-viewer-header">
             <h3 id="log-viewer-title">查看记录</h3>
@@ -4025,6 +4061,7 @@ text-overflow: ellipsis;
     </div>
 </div>
 
+<!-- 右侧面板：提供操作面板、快捷按钮与设置 -->
 <div class="right-pane">
     <div class="panel-controls">
         <div class="top-control-group">
@@ -4573,8 +4610,11 @@ text-overflow: ellipsis;
 </div>
 
 <script>
+    // ===================== 核心逻辑脚本 =====================
+    // 本段脚本负责数据初始化、界面交互以及与数据库/云端的读写操作
+    // 页面载入完成后执行初始化流程
 document.addEventListener('DOMContentLoaded', () => {
-const API_BASE_URL = 'https://my-workshop-api-omega.vercel.app'; 
+const API_BASE_URL = 'https://my-workshop-api-omega.vercel.app';
 const playerName = "我";
     const chatIdentifier = "";
     const ACTIVE_ARCHIVE_KEY = 'CULTIVATION_ACTIVE_ARCHIVE_V1';
@@ -4609,6 +4649,7 @@ const playerName = "我";
 'https://s3plus.meituan.net/opapisdk/op_ticket_1_885190757_1761326284029_qdqqd_1qlz8q.mp4'
 ];
 
+// 随机挑选并播放一个开场背景视频
 function setRandomSplashVideo() {
 const videoBg = document.getElementById('splash-video-bg');
 if (!videoBg) return;
@@ -4623,6 +4664,7 @@ videoBg.play().catch(e => console.warn("背景视频自动播放失败:", e));
 }
 }
 
+    // 创意工坊分类配置：关联本地数据库键与展示名称
     const categoryConfig = {
 preset: { dbKey: null, name: '开局预设' },
 birth: { dbKey: CUSTOM_BIRTHS_KEY, name: '自定义出身' },
@@ -4632,6 +4674,7 @@ bondedCharacter: { dbKey: CUSTOM_BONDED_CHARS_KEY, name: '羁绊人物' },
 world_book: { dbKey: null, name: '世界书' }
 };
     
+    // 日志渲染位置映射：用于控制日志分区
     const PLACEMENT_MAP = {
         USER_INPUT: 0,
         AI_OUTPUT: 2,
@@ -4648,6 +4691,7 @@ let workshopCurrentCategory = 'preset';
 
 const WORKSHOP_PAGE_SIZE = 10;
 
+    // 修行境界与性别对应的背景视频映射
     const realmToVideoMap = {
         "凡人": {
             "男性": "https://s3plus.meituan.net/opapisdk/op_ticket_885190757_1752929896594_qdqqd_e7etbg.mp4",
@@ -5159,12 +5203,14 @@ let activeMapEditorRenderer = null;
 let mapEditorState = {};
 let WORLD_MAP_DATA = {};
 
+    // 函数 sanitizeHTML：请参考内部逻辑了解实现细节
     function sanitizeHTML(htmlString) {
         let sanitized = String(htmlString).replace(/<script\b[^>]*>([\s\S]*?)<\/script>/gi, '');
         sanitized = sanitized.replace(/\s(on\w+)=["'][^"']*["']/gi, '');
         return sanitized;
     }
 
+    // 函数 enforceRenderLimit：请参考内部逻辑了解实现细节
     function enforceRenderLimit() {
         const limit = regexConfig.renderLimit || 100;
         const messages = mainContentArea.querySelectorAll('.log-entry');
@@ -5176,6 +5222,7 @@ let WORLD_MAP_DATA = {};
         }
     }
     
+    // 函数 processAndRenderHtmlBlocks：请参考内部逻辑了解实现细节
     function processAndRenderHtmlBlocks(rawContent) {
 const regex = /```html\n([\s\S]*?)\n```/g;
 const parts = rawContent.split(regex);
@@ -5199,6 +5246,7 @@ return `<iframe class="html-render-frame" src="data:text/html;charset=utf-8,${en
 return processedParts.join('');
 }
 
+    // 函数 createLogEntryElement：请参考内部逻辑了解实现细节
     function createLogEntryElement(logData, type) {
 const isSummary = (typeof logData !== 'string' && (logData.content.startsWith('[天道总结:') || logData.content.includes('<h4>天道初启</h4>')));
 const logEntry = document.createElement('div');
@@ -5215,6 +5263,7 @@ logEntry.innerHTML = processAndRenderHtmlBlocks(content);
 return logEntry;
 }
 
+    // 函数 addMessageToLog：请参考内部逻辑了解实现细节
     function addMessageToLog(logData, type) {
 const logEntry = createLogEntryElement(logData, type);
 mainContentArea.appendChild(logEntry);
@@ -5222,6 +5271,7 @@ enforceRenderLimit();
 return logEntry;
 }
 
+    // 函数 parseRemarksString：请参考内部逻辑了解实现细节
     function parseRemarksString(str) {
         return (str || '').split('|').reduce((acc, part) => {
             const firstColonIndex = part.indexOf(':');
@@ -5234,6 +5284,7 @@ return logEntry;
         }, {});
     }
     
+    // 函数 serializeRemarksObject：请参考内部逻辑了解实现细节
     function serializeRemarksObject(remarksObj) {
 return Object.entries(remarksObj)
 .filter(([key, value]) => value !== undefined && value !== null)
@@ -5246,6 +5297,7 @@ return `${key}:${value}`;
 .join('|');
 }
 
+    // 函数 serializeCharacterRemarks：请参考内部逻辑了解实现细节
     function serializeCharacterRemarks(char, forAI = false) {
         const remarks = {
             年龄: char.age,
@@ -5290,6 +5342,7 @@ return `${key}:${value}`;
         return serializeRemarksObject(remarks);
     }
     
+    // 函数 getTableIndexFromId：请参考内部逻辑了解实现细节
     function getTableIndexFromId(id) {
         if (!id) return null;
         const prefix = id.charAt(0);
@@ -5315,6 +5368,7 @@ return `${key}:${value}`;
         }
     }
 
+    // 函数 applyChanges：请参考内部逻辑了解实现细节
     function applyChanges(baseState, delta) {
 const newState = JSON.parse(JSON.stringify(baseState));
 
@@ -5660,6 +5714,7 @@ console.error('应用更改时出错:', op, e);
 return newState;
 }
     
+    // 函数 extractCommands：请参考内部逻辑了解实现细节
     function extractCommands(text) {
         const commands = [];
         const commandRegex = /(add|set|de|addWorldEvent|addSmallSummary|addLargeSummary|updateAttribute|equipItem|unequipItem|createLocation|updateRegion|deleteLocation)\s*\(/g;
@@ -5692,6 +5747,7 @@ return newState;
         return commands;
     }
 
+// 函数 recursivelyParseJsonStrings：请参考内部逻辑了解实现细节
 function recursivelyParseJsonStrings(data) {
 // 1. 如果当前数据是字符串，则尝试解析
 if (typeof data === 'string') {
@@ -5732,6 +5788,7 @@ data[key] = recursivelyParseJsonStrings(data[key]);
 return data;
 }
 
+    // 函数 parseTableEditCommands：请参考内部逻辑了解实现细节
     function parseTableEditCommands(commandsString, errorMessages = []) {
 const delta = [];
 let smallSummary = null;
@@ -5858,6 +5915,7 @@ btn.appendChild(dot);
 return { delta, smallSummary, largeSummary };
 }
     
+    // 函数 syncStateFromTables：请参考内部逻辑了解实现细节
     function syncStateFromTables(stateToSync = currentState, targetObject = null) {
 const targetPlayerData = targetObject ? {} : currentPlayerData;
 const targetInventoryItems = targetObject ? [] : inventoryItems;
@@ -6066,6 +6124,7 @@ return (item && inventoryIds.has(item.id)) ? item : null;
 
         if (!playerData) return;
 
+        // 函数 useVideo：请参考内部逻辑了解实现细节
         const useVideo = (videoEl, imgEl) => {
             let appearance = playerData.avatarAppearance || 'auto';
             if (appearance === 'auto') {
@@ -6080,6 +6139,7 @@ return (item && inventoryIds.has(item.id)) ? item : null;
             imgEl.classList.add('hidden');
         };
 
+        // 函数 useImage：请参考内部逻辑了解实现细节
         const useImage = (videoEl, imgEl, src) => {
             imgEl.src = src;
             videoEl.classList.add('hidden');
@@ -6097,6 +6157,7 @@ return (item && inventoryIds.has(item.id)) ? item : null;
         }
     }
 
+    // 函数 renderDetailedAttributes：请参考内部逻辑了解实现细节
     function renderDetailedAttributes(playerData) {
         const grid = document.getElementById('detailed-attributes-grid');
         grid.innerHTML = '';
@@ -6126,6 +6187,7 @@ return (item && inventoryIds.has(item.id)) ? item : null;
         }
     }
 
+    // 函数 renderPlayerTraits：请参考内部逻辑了解实现细节
     function renderPlayerTraits(playerData) {
         const grid = document.getElementById('player-traits-grid');
         grid.innerHTML = '';
@@ -6145,6 +6207,7 @@ return (item && inventoryIds.has(item.id)) ? item : null;
         });
     }
 
+    // 函数 openCharacterDetail：请参考内部逻辑了解实现细节
     function openCharacterDetail() {
         updateAvatar(currentPlayerData);
 
@@ -6159,6 +6222,7 @@ return (item && inventoryIds.has(item.id)) ? item : null;
         characterDetailOverlay.classList.add('visible');
     }
     
+    // 函数 updateCharacterDetailView：请参考内部逻辑了解实现细节
     function updateCharacterDetailView() {
         renderDetailGrid('weapon-grid', 'weapon');
         renderDetailGrid('armor-grid', 'armor');
@@ -6189,10 +6253,12 @@ return (item && inventoryIds.has(item.id)) ? item : null;
         }
     }
 
+    // 函数 closeCharacterDetail：请参考内部逻辑了解实现细节
     function closeCharacterDetail() {
         characterDetailOverlay.classList.remove('visible');
     }
     
+    // 函数 updateGourdProgress：请参考内部逻辑了解实现细节
     function updateGourdProgress(percentage) {
         const fillElement = document.getElementById('gourd-fill-progress');
         const textElement = document.getElementById('gourd-progress-text');
@@ -6200,6 +6266,7 @@ return (item && inventoryIds.has(item.id)) ? item : null;
         textElement.textContent = `当前境界进度: ${percentage}%`;
     }
 
+    // 函数 renderDetailGrid：请参考内部逻辑了解实现细节
     function renderDetailGrid(gridId, slotKey) {
         const gridContainer = document.getElementById(gridId);
         gridContainer.innerHTML = '';
@@ -6229,6 +6296,7 @@ return (item && inventoryIds.has(item.id)) ? item : null;
         }
     }
 
+    // 函数 openEquipmentPicker：请参考内部逻辑了解实现细节
     function openEquipmentPicker(slotType, slotIndex) {
         currentPickingSlot = { type: slotType, index: slotIndex };
         pickerTitle.textContent = `为 ${slotType} 槽位 ${slotIndex + 1} 选择装备`;
@@ -6261,8 +6329,10 @@ return (item && inventoryIds.has(item.id)) ? item : null;
         pickerOverlay.classList.add('visible');
     }
 
+    // 函数 closeEquipmentPicker：请参考内部逻辑了解实现细节
     function closeEquipmentPicker() { pickerOverlay.classList.remove('visible'); }
     
+    // 函数 addAction：请参考内部逻辑了解实现细节
     function addAction(type, data, context = {}) {
         let actionText = '';
         switch(type) {
@@ -6316,6 +6386,7 @@ return (item && inventoryIds.has(item.id)) ? item : null;
         }
     }
 
+    // 函数 renderActionQueue：请参考内部逻辑了解实现细节
     function renderActionQueue() {
         commandList.innerHTML = '';
         actionQueue.forEach(action => {
@@ -6359,6 +6430,7 @@ return new Promise(resolve => setTimeout(() => resolve("<!-- <upstore>add(\"TIME
         } catch (e) { console.error("保存日志到数据库失败:", e); }
     }
     
+    // 函数 getLogsForContext：请参考内部逻辑了解实现细节
     function getLogsForContext(allLogs) {
         const openingLog = allLogs.find(log => log.content.includes('<h4>天道初启</h4>')) || null;
         const chatLogs = allLogs.filter(log => !log.content.includes('<h4>天道初启</h4>'));
@@ -6459,6 +6531,7 @@ return new Promise(resolve => setTimeout(() => resolve("<!-- <upstore>add(\"TIME
         };
     }
 
+    // 函数 calculateEquipmentBonuses：请参考内部逻辑了解实现细节
     function calculateEquipmentBonuses() {
         const bonuses = {};
         Object.keys(CREATION_CONFIG.ATTRIBUTES).forEach(key => bonuses[key] = 0);
@@ -6499,6 +6572,7 @@ return new Promise(resolve => setTimeout(() => resolve("<!-- <upstore>add(\"TIME
         return stageInfo;
     }
 
+    // 函数 generateTableStateStringForAI：请参考内部逻辑了解实现细节
     function generateTableStateStringForAI() {
 // 1. 创建一个用于发送给AI的状态副本
 const stateForAI = JSON.parse(JSON.stringify(currentState));
@@ -6516,6 +6590,7 @@ const jsonString = JSON.stringify(stateForAI);
 return jsonString;
 }
 
+    // 函数 getPlayerEquipmentString：请参考内部逻辑了解实现细节
     function getPlayerEquipmentString() {
         const equipmentSlots = ['weapon', 'armor', 'technique', 'treasure'];
         const equippedItems = [];
@@ -6628,6 +6703,7 @@ const tableStateString = JSON.stringify(stateForAI).replace(/\\"/g, "'");
 
 const charStageInfo = await getCharacterStageInfo();
 const playerEquipmentString = getPlayerEquipmentString();
+// 函数 getPolygonBoundingBox：请参考内部逻辑了解实现细节
 function getPolygonBoundingBox(points) {
 if (!points || points.length === 0) {
 return { minX: 0, maxX: 0, minY: 0, maxY: 0 };
@@ -6644,6 +6720,7 @@ maxY = Math.max(maxY, points[i][1]);
 return { minX, maxX, minY, maxY };
 }
 
+// 函数 generateWorldGeographyString：请参考内部逻辑了解实现细节
 function generateWorldGeographyString() {
 let geoString = "";
 
@@ -6720,6 +6797,7 @@ messageInput.focus();
 }
 
     
+    // 函数 parseAIResponse：请参考内部逻辑了解实现细节
     function parseAIResponse(rawResponse) {
 let processedResponse = processTextWithRules(rawResponse, PLACEMENT_MAP.AI_OUTPUT, 'chain');
 
@@ -6791,6 +6869,7 @@ hasStoreTag: hasStoreTag
 };
 }
 
+    // 函数 parseRegexString：请参考内部逻辑了解实现细节
     function parseRegexString(regexString) {
         const lastSlash = regexString.lastIndexOf('/');
         if (regexString.startsWith('/') && lastSlash > 0) {
@@ -6801,6 +6880,7 @@ hasStoreTag: hasStoreTag
         return { pattern: regexString, flags: 'g' };
     }
     
+    // 函数 processTextWithRules：请参考内部逻辑了解实现细节
     function processTextWithRules(text, scope, type) {
         let processedText = text;
         const rules = type === 'chain' ? (regexConfig.chainRules || []) : (regexConfig.rules || []);
@@ -6943,6 +7023,7 @@ await checkAchievements(content);
         }
     }
     
+    // 函数 renderLogViewerState：请参考内部逻辑了解实现细节
     function renderLogViewerState(state) {
         const container = document.getElementById('log-viewer-state-content');
         container.innerHTML = '';
@@ -6950,6 +7031,7 @@ await checkAchievements(content);
 
         const playerData = state.playerData;
         
+        // 函数 createSection：请参考内部逻辑了解实现细节
         const createSection = (title, data) => {
             const section = document.createElement('div');
             const h5 = document.createElement('h5');
@@ -6978,6 +7060,7 @@ await checkAchievements(content);
             '所在地': (playerData.fullLocationString || '').substring((playerData.fullLocationString || '').indexOf('/') + 1) || '未知'
         });
 
+        // 函数 equipToString：请参考内部逻辑了解实现细节
         const equipToString = (arr) => (arr || []).map(item => item ? item.name : '无').filter(name => name !== '无').join(', ') || '无';
         createSection('装备栏', {
             '功法': equipToString(playerData.technique),
@@ -7048,6 +7131,7 @@ await checkAchievements(content);
         toggleExtremeModeUI(currentPlayerData.isExtreme);
     }
     
+    // 函数 loadChatHistory：请参考内部逻辑了解实现细节
     function loadChatHistory(logs) {
         const existingEntries = mainContentArea.querySelectorAll('.log-entry, .summary-logs-container, .hidden-logs-container');
         existingEntries.forEach(entry => entry.remove());
@@ -7056,6 +7140,7 @@ await checkAchievements(content);
 
         const { openingLog, summaryLogs, hiddenChatLogs, visibleChatLogs } = getLogsForContext(logs);
         
+        // 函数 createCollapsibleContainer：请参考内部逻辑了解实现细节
         const createCollapsibleContainer = (logArray, className, summaryText) => {
             if (logArray.length === 0) return null;
             const container = document.createElement('details');
@@ -7114,6 +7199,7 @@ await checkAchievements(content);
         }
     }
 
+    // 函数 toggleCenterView：请参考内部逻辑了解实现细节
     function toggleCenterView(viewName) {
         chatView.classList.add('hidden');
         archiveSelectionView.classList.add('hidden');
@@ -7121,6 +7207,7 @@ await checkAchievements(content);
         document.getElementById(viewName).classList.remove('hidden');
     }
     
+    // 函数 parseItemEffect：请参考内部逻辑了解实现细节
     function parseItemEffect(effectString) {
         const effects = {};
         if (!effectString || effectString === '无') return effects;
@@ -7151,6 +7238,7 @@ await checkAchievements(content);
         return effects;
     }
 
+    // 函数 renderPlayerAttributes：请参考内部逻辑了解实现细节
     function renderPlayerAttributes(playerData) {
         attributesList.innerHTML = '';
         if (!playerData || Object.keys(playerData).length === 0) return;
@@ -7173,6 +7261,7 @@ await checkAchievements(content);
         }
     }
 
+    // 函数 renderInventory：请参考内部逻辑了解实现细节
     function renderInventory(items) {
         inventoryGrid.innerHTML = '';
 
@@ -7204,6 +7293,7 @@ await checkAchievements(content);
                 }
             });
 
+            // 函数 handleDelete：请参考内部逻辑了解实现细节
             const handleDelete = async () => {
                 if (await showCustomConfirm(`确定要永久删除物品 "${item.name}" 吗？`)) {
                     delete currentState['1'][item.id];
@@ -7263,6 +7353,7 @@ await checkAchievements(content);
     }
 
     async function loadState(state) {
+// 函数 deepCopy：请参考内部逻辑了解实现细节
 const deepCopy = (obj) => JSON.parse(JSON.stringify(obj));
 WORLD_MAP_DATA = deepCopy(state.worldMap || DEFAULT_WORLD_MAP_DATA);
 currentState = state.currentState;
@@ -7273,6 +7364,7 @@ renderPlayerAttributes(currentPlayerData);
 await updateAvatar(currentPlayerData);
 }
 
+    // 函数 getInitialTableState：请参考内部逻辑了解实现细节
     function getInitialTableState() {
         return {
             '0': {}, // Characters
@@ -7338,6 +7430,7 @@ await updateAvatar(currentPlayerData);
     }
     
     
+    // 函数 showItemDetail：请参考内部逻辑了解实现细节
     function showItemDetail(item, context = {}) {
         const { isEquipped = false, slotType = null, slotIndex = 0, isNpcItem = false } = context;
 
@@ -7391,10 +7484,12 @@ await updateAvatar(currentPlayerData);
         itemDetailOverlay.classList.add('visible');
     }
 
+    // 函数 closeItemDetail：请参考内部逻辑了解实现细节
     function closeItemDetail() {
         itemDetailOverlay.classList.remove('visible');
     }
     
+    // 函数 positionMenu：请参考内部逻辑了解实现细节
     function positionMenu(menuElement, e) {
         const menuRect = menuElement.getBoundingClientRect();
         const viewportWidth = window.innerWidth;
@@ -7414,11 +7509,13 @@ await updateAvatar(currentPlayerData);
         menuElement.style.left = `${left}px`;
     }
 
+    // 函数 hideContextMenu：请参考内部逻辑了解实现细节
     function hideContextMenu() {
         messageContextMenu.classList.add('hidden');
         activeLogEntry = null;
     }
 
+    // 函数 handleLongPress：请参考内部逻辑了解实现细节
     function handleLongPress(e) {
 const target = e.target.closest('.log-entry');
 if (!target || target.classList.contains('system') || target.classList.contains('error')) return;
@@ -7468,6 +7565,7 @@ positionMenu(messageContextMenu, e);
         cacheManagerOverlay.classList.add('visible');
     }
 
+    // 函数 showCustomDialog：请参考内部逻辑了解实现细节
     function showCustomDialog(options) {
         return new Promise((resolve) => {
             const { title, message, inputType = 'none', defaultValue = '', buttons } = options;
@@ -7507,6 +7605,7 @@ positionMenu(messageContextMenu, e);
         });
     }
 
+    // 函数 showCustomAlert：请参考内部逻辑了解实现细节
     function showCustomAlert(message, title = '提示') {
         return showCustomDialog({
             title,
@@ -7515,6 +7614,7 @@ positionMenu(messageContextMenu, e);
         });
     }
 
+    // 函数 showCustomConfirm：请参考内部逻辑了解实现细节
     function showCustomConfirm(message, title = '请确认') {
         return showCustomDialog({
             title,
@@ -7526,6 +7626,7 @@ positionMenu(messageContextMenu, e);
         });
     }
 
+    // 函数 showCustomPrompt：请参考内部逻辑了解实现细节
     function showCustomPrompt(message, defaultValue = '', title = '请输入') {
             return showCustomDialog({
             title,
@@ -7539,6 +7640,7 @@ positionMenu(messageContextMenu, e);
         });
     }
     
+    // 函数 openEnhancementManager：请参考内部逻辑了解实现细节
     function openEnhancementManager() {
         enhancementManagerState = {
             mainItem: null,
@@ -7549,11 +7651,13 @@ positionMenu(messageContextMenu, e);
         enhancementManagerOverlay.classList.add('visible');
     }
 
+    // 函数 updateEnhancementManagerUI：请参考内部逻辑了解实现细节
     function updateEnhancementManagerUI() {
         const mainSlot = document.getElementById('enhancement-manager-item-slot');
         const sacrificeSlot = document.getElementById('enhancement-manager-sacrifice-slot');
         const affixList = document.getElementById('enhancement-manager-affix-list');
         
+        // 函数 renderSlot：请参考内部逻辑了解实现细节
         const renderSlot = (slot, item) => {
             if (item) {
                 slot.innerHTML = `<i class="fas ${itemIconMap[item.type] || 'fa-question-circle'} fa-2x"></i>`;
@@ -7583,6 +7687,7 @@ positionMenu(messageContextMenu, e);
         }
     }
     
+    // 函数 openEnhancementManagerPicker：请参考内部逻辑了解实现细节
     function openEnhancementManagerPicker(type) {
         const currentSelectedIds = new Set();
         if (enhancementManagerState.mainItem) currentSelectedIds.add(enhancementManagerState.mainItem.id);
@@ -7688,6 +7793,7 @@ positionMenu(messageContextMenu, e);
         await renderCustomAffixList();
     }
 
+    // 函数 setupEventListeners：请参考内部逻辑了解实现细节
     function setupEventListeners() {
 document.getElementById('start-new-life-btn').addEventListener('click', () => {
 splashScreen.classList.add('hidden');
@@ -8583,6 +8689,7 @@ return null;
 }
 }
     
+    // 函数 findNextSummaryStartIndex：请参考内部逻辑了解实现细节
     function findNextSummaryStartIndex(logs) {
         let lastSummaryIndex = -1;
         for (let i = 0; i < logs.length; i++) {
@@ -8824,7 +8931,9 @@ await showCustomAlert('保存失败，数据库操作出错。');
 console.error('保存正则设置失败:', e);
 }
 }
+    // 函数 renderRegexRulesUI：请参考内部逻辑了解实现细节
     function renderRegexRulesUI() {
+        // 函数 renderList：请参考内部逻辑了解实现细节
         const renderList = (listEl, rules, type) => {
             listEl.innerHTML = '';
             if (!rules || !Array.isArray(rules)) return;
@@ -8848,6 +8957,7 @@ console.error('保存正则设置失败:', e);
         renderList(document.getElementById('chain-regex-rules-list'), regexConfig.chainRules, 'chain');
     }
     
+    // 函数 openRegexEditor：请参考内部逻辑了解实现细节
     function openRegexEditor(index, type) {
         currentEditingRegexIndex = index;
         currentEditingRegexType = type;
@@ -9008,6 +9118,7 @@ await showCustomAlert(`导出失败: ${error.message}`);
         exportArchiveOverlay.classList.remove('visible');
     }
 
+    // 函数 handleArchiveImport：请参考内部逻辑了解实现细节
     function handleArchiveImport(event) {
             const file = event.target.files[0];
             if (!file) return;
@@ -9048,6 +9159,7 @@ await showCustomAlert(`导出失败: ${error.message}`);
             reader.readAsText(file);
         }
     
+    // 函数 openCharactersOverlay：请参考内部逻辑了解实现细节
     function openCharactersOverlay() {
         const btn = document.getElementById('surrounding-characters-button');
         const dot = btn.querySelector('.red-dot');
@@ -9058,6 +9170,7 @@ await showCustomAlert(`导出失败: ${error.message}`);
         surroundingCharactersOverlay.classList.add('visible');
     }
 
+    // 函数 renderCharacterList：请参考内部逻辑了解实现细节
     function renderCharacterList() {
         characterListContainer.innerHTML = '';
         
@@ -9236,6 +9349,7 @@ characterDetailPanel.innerHTML = `
         characterDetailPanel.querySelector('#char-interact-cultivate').addEventListener('click', () => { addAction('cultivate', null, { charName: char.name }); surroundingCharactersOverlay.classList.remove('visible'); });
     }
     
+    // 函数 renderCharDetailTab：请参考内部逻辑了解实现细节
     function renderCharDetailTab(tabName, char) {
         const pane = document.getElementById(`char-tab-${tabName}`);
         pane.innerHTML = '';
@@ -9420,6 +9534,7 @@ pane.appendChild(section);
         event.target.value = '';
     }
 
+    // 函数 openGiftPicker：请参考内部逻辑了解实现细节
     function openGiftPicker(char) {
         surroundingCharactersOverlay.classList.remove('visible');
         
@@ -9462,6 +9577,7 @@ pane.appendChild(section);
         pickerOverlay.classList.add('visible');
     }
     
+    // 函数 showDeedsTimeline：请参考内部逻辑了解实现细节
     function showDeedsTimeline(char) {
         const timelineModal = document.getElementById('deeds-timeline-overlay');
         const titleEl = document.getElementById('deeds-timeline-title');
@@ -9490,6 +9606,7 @@ pane.appendChild(section);
         timelineModal.classList.add('visible');
     }
 
+    // 函数 renderWorldEvents：请参考内部逻辑了解实现细节
     function renderWorldEvents() {
         const listEl = document.getElementById('world-events-list');
         listEl.innerHTML = '';
@@ -9524,6 +9641,7 @@ pane.appendChild(section);
         }
     }
 
+    // 函数 showCharacterListView：请参考内部逻辑了解实现细节
     function showCharacterListView() {
         renderCharacterList();
         characterListView.classList.remove('hidden');
@@ -9606,6 +9724,7 @@ pane.appendChild(section);
         locationRpgOverlay.classList.add('visible');
     }
 
+    // 函数 generateNewRpgMap：请参考内部逻辑了解实现细节
     function generateNewRpgMap(locations) {
         const TILE_ICONS = {
             PLAYER: 'fa-user', LOCATION: 'fa-archway', TREE: 'fa-tree',
@@ -9614,6 +9733,7 @@ pane.appendChild(section);
         const map = { width: 5, height: 5, tiles: [] };
         const takenCoords = new Set();
         
+        // 函数 placeObject：请参考内部逻辑了解实现细节
         const placeObject = (name, type, icon) => {
             let x, y;
             do {
@@ -9644,6 +9764,7 @@ pane.appendChild(section);
         return map;
     }
 
+    // 函数 expandRpgMap：请参考内部逻辑了解实现细节
     function expandRpgMap(mapData, newLocationName) {
         const TILE_ICONS = { LOCATION: 'fa-archway', TREE: 'fa-tree', MOUNTAIN: 'fa-mountain' };
         const newTile = { name: newLocationName, type: 'location', icon: TILE_ICONS.LOCATION };
@@ -9960,6 +10081,7 @@ pane.appendChild(section);
         }
     }
 
+    // 函数 _updateEquipmentSlot：请参考内部逻辑了解实现细节
     function _updateEquipmentSlot(slotKey, slotIndex, item) {
 // 1. 直接修改核心数据源 currentState
 const playerRow = currentState['0']['B1'];
@@ -9990,6 +10112,7 @@ renderPlayerAttributes(currentPlayerData);
 renderInventory(inventoryItems);
 }
 
+// 函数 equipItem：请参考内部逻辑了解实现细节
 function equipItem(item, slotType, slotIndex) {
 const slotKey = { '武器': 'weapon', '护甲': 'armor', '功法': 'technique', '法宝': 'treasure' }[slotType];
 if (!slotKey) return;
@@ -9998,10 +10121,12 @@ _updateEquipmentSlot(slotKey, slotIndex, item);
 closeEquipmentPicker(); // 只在装备时关闭选择器
 }
 
+// 函数 unequipItem：请参考内部逻辑了解实现细节
 function unequipItem(slotKey, slotIndex) {
 // 调用统一的更新函数，传入 null 来表示拆卸
 _updateEquipmentSlot(slotKey, slotIndex, null);
 }
+    // 函数 setupRegexSettingsListeners：请参考内部逻辑了解实现细节
     function setupRegexSettingsListeners() {
         const listContainer = document.getElementById('regex-settings-overlay');
         
@@ -10156,11 +10281,13 @@ _updateEquipmentSlot(slotKey, slotIndex, null);
         });
     }
     
+    // 函数 updateDeleteButtonState：请参考内部逻辑了解实现细节
     function updateDeleteButtonState() {
         const selectedCount = archiveList.querySelectorAll('input[type="checkbox"]:checked').length;
         deleteSelectedArchivesBtn.disabled = selectedCount === 0;
     }
 
+    // 函数 toggleSelectAllArchives：请参考内部逻辑了解实现细节
     function toggleSelectAllArchives() {
         const checkboxes = archiveList.querySelectorAll('input[type="checkbox"]');
         const isAllSelected = Array.from(checkboxes).every(cb => cb.checked);
@@ -10529,6 +10656,7 @@ _updateEquipmentSlot(slotKey, slotIndex, null);
         }
     };
 
+    // 函数 startCharacterCreation：请参考内部逻辑了解实现细节
     function startCharacterCreation() {
         const defaultAttributes = {};
         Object.keys(CREATION_CONFIG.ATTRIBUTES).forEach(key => {
@@ -10559,6 +10687,7 @@ _updateEquipmentSlot(slotKey, slotIndex, null);
         renderCreationStep();
     }
     
+    // 函数 calculateRemainingPoints：请参考内部逻辑了解实现细节
     function calculateRemainingPoints() {
         let points = creationState.totalPoints || 0;
         const allocatedPoints = Object.values(creationState.attributes).reduce((sum, val) => sum + (val.max || 0), 0);
@@ -10588,6 +10717,7 @@ _updateEquipmentSlot(slotKey, slotIndex, null);
         return points - allocatedPoints - birthCost - raceCost - linggenCost - traitCost;
     }
 
+    // 函数 renderCreationStep：请参考内部逻辑了解实现细节
     function renderCreationStep() {
         const contentEl = document.getElementById('creation-content');
         const navEl = document.getElementById('creation-nav');
@@ -10606,6 +10736,7 @@ _updateEquipmentSlot(slotKey, slotIndex, null);
         }
     }
 
+    // 函数 renderStep1_Difficulty：请参考内部逻辑了解实现细节
     function renderStep1_Difficulty(contentEl, navEl) {
         contentEl.innerHTML = `
             <div class="creation-section-title">选择难度</div>
@@ -10653,6 +10784,7 @@ _updateEquipmentSlot(slotKey, slotIndex, null);
         });
     }
     
+    // 函数 renderStep2_AttributesAndBirth：请参考内部逻辑了解实现细节
     function renderStep2_AttributesAndBirth(contentEl, navEl) {
         const remainingPoints = calculateRemainingPoints();
         
@@ -10704,6 +10836,7 @@ _updateEquipmentSlot(slotKey, slotIndex, null);
             <button id="creation-next-btn" class="major-action-button" ${!creationState.selectedBirth ? 'disabled' : ''}>下一步</button>
         `;
 
+        // 函数 updatePointsSummary：请参考内部逻辑了解实现细节
         const updatePointsSummary = () => {
             document.getElementById('points-summary').innerHTML = `剩余点数: <span class="cost">${calculateRemainingPoints()}</span>`;
         };
@@ -10763,6 +10896,7 @@ _updateEquipmentSlot(slotKey, slotIndex, null);
         });
     }
     
+    // 函数 renderStep3_GenderAndRace：请参考内部逻辑了解实现细节
     function renderStep3_GenderAndRace(contentEl, navEl) {
         const remainingPoints = calculateRemainingPoints();
         contentEl.innerHTML = `
@@ -10872,6 +11006,7 @@ _updateEquipmentSlot(slotKey, slotIndex, null);
         });
     }
     
+    // 函数 renderStep4_Traits：请参考内部逻辑了解实现细节
     function renderStep4_Traits(contentEl, navEl) {
         const remainingPoints = calculateRemainingPoints();
         contentEl.innerHTML = `
@@ -11008,6 +11143,7 @@ _updateEquipmentSlot(slotKey, slotIndex, null);
         renderCreationStep();
     }
 
+    // 函数 openSelectedTraitsViewer：请参考内部逻辑了解实现细节
     function openSelectedTraitsViewer() {
         const listEl = document.getElementById('selected-traits-list');
         listEl.innerHTML = '';
@@ -11093,6 +11229,7 @@ grid.appendChild(card);
 
 selfSelectTraitOverlay.classList.add('visible');
 }
+    // 函数 showTraitDetail：请参考内部逻辑了解实现细节
     function showTraitDetail(trait) {
         if (!trait) return;
         document.getElementById('trait-detail-name').textContent = trait.name;
@@ -11120,6 +11257,7 @@ selfSelectTraitOverlay.classList.add('visible');
         traitDetailOverlay.classList.add('visible');
     }
 
+    // 函数 renderStep5_Linggen：请参考内部逻辑了解实现细节
     function renderStep5_Linggen(contentEl, navEl) {
         const remainingPoints = calculateRemainingPoints();
         contentEl.innerHTML = `
@@ -11152,6 +11290,7 @@ selfSelectTraitOverlay.classList.add('visible');
         });
     }
     
+    // 函数 createLinggenOrb：请参考内部逻辑了解实现细节
     function createLinggenOrb(name, isSelectable = false) {
         if (!name) return document.createElement('div');
 
@@ -11230,6 +11369,7 @@ selfSelectTraitOverlay.classList.add('visible');
         renderCreationStep();
     }
 
+    // 函数 openSelfSelectLinggenModal：请参考内部逻辑了解实现细节
     function openSelfSelectLinggenModal() {
         const contentEl = selfSelectLinggenOverlay.querySelector('.modal-content');
         contentEl.innerHTML = '';
@@ -11241,6 +11381,7 @@ selfSelectTraitOverlay.classList.add('visible');
         selfSelectLinggenOverlay.classList.add('visible');
     }
 
+    // 函数 renderStep6_Finalize：请参考内部逻辑了解实现细节
     function renderStep6_Finalize(contentEl, navEl) {
         const remainingPoints = calculateRemainingPoints();
         contentEl.innerHTML = `
@@ -11293,6 +11434,7 @@ selfSelectTraitOverlay.classList.add('visible');
         navEl.querySelector('#start-game-btn').addEventListener('click', handleStartGame);
     }
 
+    // 函数 sanitizeCustomTraitForGameState：请参考内部逻辑了解实现细节
     function sanitizeCustomTraitForGameState(trait) {
         return {
             name: trait.name,
@@ -11616,6 +11758,7 @@ worldMap: JSON.parse(JSON.stringify(DEFAULT_WORLD_MAP_DATA))
         await renderCustomTraitManager();
     }
 
+    // 函数 setupCustomTraitListeners：请参考内部逻辑了解实现细节
     function setupCustomTraitListeners() {
         customTraitManagerOverlay.querySelector('.modal-close-btn').addEventListener('click', () => customTraitManagerOverlay.classList.remove('visible'));
         document.getElementById('custom-trait-create-btn').addEventListener('click', () => openCustomTraitEditor());
@@ -11654,6 +11797,7 @@ worldMap: JSON.parse(JSON.stringify(DEFAULT_WORLD_MAP_DATA))
         document.getElementById('save-custom-trait-btn').addEventListener('click', saveCustomTrait);
     }
 
+    // 函数 toggleFullScreen：请参考内部逻辑了解实现细节
     function toggleFullScreen() {
         if (!document.fullscreenElement) {
             document.documentElement.requestFullscreen({ navigationUI: "hide" }).catch(err => {
@@ -11682,6 +11826,7 @@ worldMap: JSON.parse(JSON.stringify(DEFAULT_WORLD_MAP_DATA))
         }
     }
 
+    // 函数 updateRedDots：请参考内部逻辑了解实现细节
     function updateRedDots() {
         const buttonsToTrack = [
             'fullscreen-btn',
@@ -11710,6 +11855,7 @@ worldMap: JSON.parse(JSON.stringify(DEFAULT_WORLD_MAP_DATA))
         });
     }
     
+    // 函数 openTasksOverlay：请参考内部逻辑了解实现细节
     function openTasksOverlay() {
         const board = document.getElementById('task-bulletin-board');
         board.innerHTML = `
@@ -11759,6 +11905,7 @@ worldMap: JSON.parse(JSON.stringify(DEFAULT_WORLD_MAP_DATA))
         tasksOverlay.classList.add('visible');
     }
 
+    // 函数 navigateTasks：请参考内部逻辑了解实现细节
     function navigateTasks(direction) {
         const tasks = Object.values(currentState['6'] || {});
         if (tasks.length === 0) return;
@@ -11766,6 +11913,7 @@ worldMap: JSON.parse(JSON.stringify(DEFAULT_WORLD_MAP_DATA))
         updateTaskDisplay();
     }
 
+    // 函数 updateTaskDisplay：请参考内部逻辑了解实现细节
     function updateTaskDisplay() {
         const scrolls = document.querySelectorAll('.task-scroll');
         scrolls.forEach((scroll, index) => {
@@ -11773,11 +11921,13 @@ worldMap: JSON.parse(JSON.stringify(DEFAULT_WORLD_MAP_DATA))
         });
     }
     
+    // 函数 openSpiritBeastsOverlay：请参考内部逻辑了解实现细节
     function openSpiritBeastsOverlay() {
         showSpiritBeastListView();
         spiritBeastOverlay.classList.add('visible');
     }
 
+    // 函数 showSpiritBeastListView：请参考内部逻辑了解实现细节
     function showSpiritBeastListView() {
         const listView = document.getElementById('spirit-beast-list-view');
         const detailView = document.getElementById('spirit-beast-detail-view');
@@ -11819,6 +11969,7 @@ worldMap: JSON.parse(JSON.stringify(DEFAULT_WORLD_MAP_DATA))
         });
     }
 
+    // 函数 showSpiritBeastDetailView：请参考内部逻辑了解实现细节
     function showSpiritBeastDetailView(beast) {
         const listView = document.getElementById('spirit-beast-list-view');
         const detailView = document.getElementById('spirit-beast-detail-view');
@@ -11860,6 +12011,7 @@ worldMap: JSON.parse(JSON.stringify(DEFAULT_WORLD_MAP_DATA))
         detailView.querySelector('#back-to-spirit-beast-list-btn').onclick = showSpiritBeastListView;
     }
 
+    // 函数 openSkillsOverlay：请参考内部逻辑了解实现细节
     function openSkillsOverlay() {
         const gridContainer = document.getElementById('skills-grid-container');
         gridContainer.innerHTML = '';
@@ -11897,10 +12049,12 @@ worldMap: JSON.parse(JSON.stringify(DEFAULT_WORLD_MAP_DATA))
         });
     }
     
+    // 函数 showSkillDetail：请参考内部逻辑了解实现细节
     function showSkillDetail(skill) {
         document.getElementById('skill-detail-name').textContent = skill['1'];
         const contentEl = document.getElementById('skill-detail-content');
         
+        // 函数 createRow：请参考内部逻辑了解实现细节
         const createRow = (label, value) => `<div class="skill-detail-row"><span class="skill-detail-label">${label}:</span><span class="skill-detail-value">${value || '未知'}</span></div>`;
 
         contentEl.innerHTML = `
@@ -11924,6 +12078,7 @@ worldMap: JSON.parse(JSON.stringify(DEFAULT_WORLD_MAP_DATA))
         await dbSet(CUSTOM_BONDED_CHARS_KEY, chars);
     }
 
+    // 函数 setupBondedCharacterListeners：请参考内部逻辑了解实现细节
     function setupBondedCharacterListeners() {
         document.getElementById('save-bonded-char-editor-btn').addEventListener('click', saveBondedCharFromEditor);
     }
@@ -12141,6 +12296,7 @@ worldMap: JSON.parse(JSON.stringify(DEFAULT_WORLD_MAP_DATA))
         funSettingsOverlay.classList.remove('visible');
     }
 
+    // 函数 showDanmaku：请参考内部逻辑了解实现细节
     function showDanmaku(text, type) {
         if (!funSettings.danmakuEnabled) return null;
 
@@ -12167,6 +12323,7 @@ worldMap: JSON.parse(JSON.stringify(DEFAULT_WORLD_MAP_DATA))
         return danmaku;
     }
 
+    // 函数 setupCustomDataManagementListeners：请参考内部逻辑了解实现细节
     function setupCustomDataManagementListeners() {
         document.getElementById('custom-birth-manager-actions').addEventListener('click', async (e) => {
             const action = e.target.closest('button')?.dataset.action;
@@ -12276,6 +12433,7 @@ worldMap: JSON.parse(JSON.stringify(DEFAULT_WORLD_MAP_DATA))
         const summaryEl = document.getElementById('custom-attr-points-summary');
         const customAttributes = birth.attributes || {};
 
+        // 函数 updateSummary：请参考内部逻辑了解实现细节
         const updateSummary = () => {
             const pointsUsed = Object.values(customAttributes).reduce((sum, val) => sum + (parseInt(val) || 0), 0);
             summaryEl.innerHTML = `自定义属性点: <span class="cost">${10 - pointsUsed} / 10</span>`;
@@ -12327,6 +12485,7 @@ worldMap: JSON.parse(JSON.stringify(DEFAULT_WORLD_MAP_DATA))
         const summaryEl = document.getElementById('custom-race-attr-points-summary');
         const customAttributes = race.attributes || {};
 
+        // 函数 updateSummary：请参考内部逻辑了解实现细节
         const updateSummary = () => {
             const pointsUsed = Object.values(customAttributes).reduce((sum, val) => sum + (parseInt(val) || 0), 0);
             summaryEl.innerHTML = `自定义属性点: <span class="cost">${10 - pointsUsed} / 10</span>`;
@@ -12502,6 +12661,7 @@ worldMap: JSON.parse(JSON.stringify(DEFAULT_WORLD_MAP_DATA))
         URL.revokeObjectURL(url);
     }
 
+    // 函数 openSegmentedMemorySettings：请参考内部逻辑了解实现细节
     function openSegmentedMemorySettings() {
         segmentedMemoryOverlay.classList.add('visible');
     }
@@ -12736,6 +12896,7 @@ chatBackgroundSettingsOverlay.classList.add('visible');
         });
     }
     
+    // 函数 handleBackgroundUpload：请参考内部逻辑了解实现细节
     function handleBackgroundUpload(event) {
         const file = event.target.files[0];
         if (!file || !file.type.startsWith('image/')) return;
@@ -12754,6 +12915,7 @@ chatBackgroundSettingsOverlay.classList.add('visible');
         event.target.value = '';
     }
 
+    // 函数 setupFabListeners：请参考内部逻辑了解实现细节
     function setupFabListeners() {
         let isDragging = false;
         let offsetX, offsetY;
@@ -12786,6 +12948,7 @@ chatBackgroundSettingsOverlay.classList.add('visible');
             },
         };
 
+        // 函数 toggleMenu：请参考内部逻辑了解实现细节
         const toggleMenu = () => {
             fabContainer.classList.toggle('open');
             if (fabContainer.classList.contains('open')) {
@@ -12793,6 +12956,7 @@ chatBackgroundSettingsOverlay.classList.add('visible');
             }
         };
 
+        // 函数 dragStart：请参考内部逻辑了解实现细节
         const dragStart = (e) => {
             const clientX = e.touches ? e.touches[0].clientX : e.clientX;
             const clientY = e.touches ? e.touches[0].clientY : e.clientY;
@@ -12805,6 +12969,7 @@ chatBackgroundSettingsOverlay.classList.add('visible');
             fabContainer.classList.remove('retracted-top', 'retracted-bottom', 'retracted-left', 'retracted-right');
         };
 
+        // 函数 dragMove：请参考内部逻辑了解实现细节
         const dragMove = (e) => {
             if (!isDragging) return;
             e.preventDefault();
@@ -12823,6 +12988,7 @@ chatBackgroundSettingsOverlay.classList.add('visible');
             fabContainer.style.top = `${newTop}px`;
         };
 
+        // 函数 dragEnd：请参考内部逻辑了解实现细节
         const dragEnd = () => {
             if (!isDragging) return;
             isDragging = false;
@@ -12933,6 +13099,7 @@ chatBackgroundSettingsOverlay.classList.add('visible');
             });
         });
         
+        // 函数 showShortcutMenu：请参考内部逻辑了解实现细节
         function showShortcutMenu(e, index) {
             fabShortcutMenu.innerHTML = '';
             Object.entries(SHORTCUT_ACTIONS).forEach(([key, value]) => {
@@ -12962,6 +13129,7 @@ chatBackgroundSettingsOverlay.classList.add('visible');
         await dbSet(FAB_SHORTCUTS_KEY, fabShortcutConfig);
     }
 
+    // 函数 renderFabShortcuts：请参考内部逻辑了解实现细节
     function renderFabShortcuts() {
 const SHORTCUT_ACTIONS = {
 'character': { icon: 'fa-user-circle', title: '人物详情', action: openCharacterDetail },
@@ -12989,6 +13157,7 @@ item.title = '设置快捷方式';
 });
 }
 
+    // 函数 openEnhancementUI：请参考内部逻辑了解实现细节
     function openEnhancementUI() {
         enhancementState = {
             mainItem: null,
@@ -12999,12 +13168,14 @@ item.title = '设置快捷方式';
         enhancementOverlay.classList.add('visible');
     }
 
+    // 函数 updateEnhancementUI：请参考内部逻辑了解实现细节
     function updateEnhancementUI() {
         const mainSlot = document.getElementById('enhancement-main-slot');
         const materialSlots = document.querySelectorAll('.enhancement-slot[id^="enhancement-material-slot"]');
         const successRateEl = document.getElementById('enhancement-success-rate');
         const startBtn = document.getElementById('start-enhancement-btn');
 
+        // 函数 renderSlot：请参考内部逻辑了解实现细节
         const renderSlot = (slot, item) => {
             if (item) {
                 slot.innerHTML = `<i class="fas ${itemIconMap[item.type] || 'fa-question-circle'} fa-2x"></i>`;
@@ -13035,6 +13206,7 @@ item.title = '设置快捷方式';
         startBtn.disabled = !(enhancementState.mainItem && (materialCount >= 4 || importantCount >= 2));
     }
 
+    // 函数 openEnhancementPicker：请参考内部逻辑了解实现细节
     function openEnhancementPicker(type, index = null) {
         const currentSelectedIds = new Set();
         if (enhancementState.mainItem) {
@@ -13174,12 +13346,14 @@ item.title = '设置快捷方式';
         return `${randRarity}: ${randAttrName} +${value}${isPercent ? '%' : ''}`;
     }
 
+    // 函数 openAlchemyUI：请参考内部逻辑了解实现细节
     function openAlchemyUI() {
         alchemyState = { materials: [null, null, null, null], pickerCallback: null };
         updateAlchemyUI();
         alchemyOverlay.classList.add('visible');
     }
 
+    // 函数 updateAlchemyUI：请参考内部逻辑了解实现细节
     function updateAlchemyUI() {
         const materialSlots = document.querySelectorAll('#alchemy-grid .crafting-slot');
         const startBtn = document.getElementById('start-alchemy-btn');
@@ -13199,6 +13373,7 @@ item.title = '设置快捷方式';
         startBtn.disabled = materialCount === 0;
     }
 
+    // 函数 openAlchemyPicker：请参考内部逻辑了解实现细节
     function openAlchemyPicker(index) {
         const currentSelectedIds = new Set(
             alchemyState.materials.filter(item => item).map(item => item.id)
@@ -13260,6 +13435,7 @@ item.title = '设置快捷方式';
         alchemyOverlay.classList.remove('visible');
     }
 
+    // 函数 getAlchemyTier：请参考内部逻辑了解实现细节
     function getAlchemyTier() {
         const tiers = [
             { tier: 1, prob: 60 }, { tier: 2, prob: 15 }, { tier: 3, prob: 8 },
@@ -13276,12 +13452,14 @@ item.title = '设置快捷方式';
         return 1;
     }
 
+    // 函数 openRefiningUI：请参考内部逻辑了解实现细节
     function openRefiningUI() {
         refiningState = { materials: [null, null, null, null], pickerCallback: null };
         updateRefiningUI();
         refiningOverlay.classList.add('visible');
     }
 
+    // 函数 updateRefiningUI：请参考内部逻辑了解实现细节
     function updateRefiningUI() {
         const materialSlots = document.querySelectorAll('#refining-grid .crafting-slot');
         const startBtn = document.getElementById('start-refining-btn');
@@ -13301,6 +13479,7 @@ item.title = '设置快捷方式';
         startBtn.disabled = materialCount < 4;
     }
 
+    // 函数 openRefiningPicker：请参考内部逻辑了解实现细节
     function openRefiningPicker(index) {
         const currentSelectedIds = new Set(
             refiningState.materials.filter(item => item).map(item => item.id)
@@ -13357,6 +13536,7 @@ item.title = '设置快捷方式';
         refiningOverlay.classList.remove('visible');
     }
 
+    // 函数 checkPlayerDeath：请参考内部逻辑了解实现细节
     function checkPlayerDeath() {
         if (!currentPlayerData.isExtreme) return;
 
@@ -13414,6 +13594,7 @@ item.title = '设置快捷方式';
         await selectAndLoadArchive(currentArchiveName);
     }
 
+    // 函数 toggleExtremeModeUI：请参考内部逻辑了解实现细节
     function toggleExtremeModeUI(isExtreme) {
         cultivationPanel.classList.toggle('extreme-mode', isExtreme);
         
@@ -13431,6 +13612,7 @@ item.title = '设置快捷方式';
         }
     }
 
+    // 函数 getWarehouseCapacity：请参考内部逻辑了解实现细节
     function getWarehouseCapacity() {
         const realm = currentPlayerData.realm || '';
         if (realm.includes('炼气')) return 1;
@@ -13444,6 +13626,7 @@ item.title = '设置快捷方式';
         return 1;
     }
 
+    // 函数 openWarehouseUI：请参考内部逻辑了解实现细节
     function openWarehouseUI() {
         const grid = document.getElementById('warehouse-grid');
         grid.innerHTML = '';
@@ -13471,6 +13654,7 @@ item.title = '设置快捷方式';
         warehouseOverlay.classList.add('visible');
     }
 
+    // 函数 openWarehousePicker：请参考内部逻辑了解实现细节
     function openWarehousePicker(slotIndex) {
         warehouseState.currentSlotIndex = slotIndex;
         const categorySelector = document.getElementById('warehouse-category-selector');
@@ -13492,6 +13676,7 @@ item.title = '设置快捷方式';
         warehousePickerOverlay.classList.add('visible');
     }
 
+    // 函数 renderWarehouseItemList：请参考内部逻辑了解实现细节
     function renderWarehouseItemList(category) {
         const itemList = document.getElementById('warehouse-item-list');
         itemList.innerHTML = '';
@@ -13533,6 +13718,7 @@ item.title = '设置快捷方式';
         });
     }
     
+    // 函数 openAIGenInterface：请参考内部逻辑了解实现细节
     function openAIGenInterface() {
 document.getElementById('ai-gen-width').value = chatBackgroundSettings.aiGenWidth || 512;
 document.getElementById('ai-gen-height').value = chatBackgroundSettings.aiGenHeight || 768;
@@ -13564,6 +13750,7 @@ aiImageGenOverlay.classList.add('visible');
 
         eventEmit('generate_image_request', requestData);
 
+        // 函数 responseListener：请参考内部逻辑了解实现细节
         const responseListener = (responseData) => {
             if (responseData.id === requestId) {
                 if (responseData.success && responseData.imageData) {
@@ -13773,6 +13960,7 @@ btn.style.color = '#66bb6a';
         customAchievementEditorOverlay.classList.add('visible');
     }
 
+    // 函数 renderAchievementReqDetails：请参考内部逻辑了解实现细节
     function renderAchievementReqDetails(requirement = {}) {
         const type = document.getElementById('ca-editor-req-type').value;
         const container = document.getElementById('ca-editor-req-details');
@@ -13835,6 +14023,7 @@ btn.style.color = '#66bb6a';
         }
     }
 
+    // 函数 renderAchievementRewardDetails：请参考内部逻辑了解实现细节
     function renderAchievementRewardDetails(reward = {}) {
         const type = document.getElementById('ca-editor-reward-type').value;
         const container = document.getElementById('ca-editor-reward-details');
@@ -13842,6 +14031,7 @@ btn.style.color = '#66bb6a';
         
         if (type === 'none') return;
 
+        // 函数 createInput：请参考内部逻辑了解实现细节
         const createInput = (placeholder, value = '') => {
             const input = document.createElement('input');
             input.type = 'text';
@@ -14196,6 +14386,7 @@ btn.style.color = '#66bb6a';
                 rect1.y < rect2.y + rect2.height &&
                 rect1.y + rect1.height > rect2.y
             );
+            // 函数 checkCircleRectCollision：请参考内部逻辑了解实现细节
             const checkCircleRectCollision = (circle, rect) => {
                 const testX = Math.max(rect.x, Math.min(circle.x, rect.x + rect.width));
                 const testY = Math.max(rect.y, Math.min(circle.y, rect.y + rect.height));
@@ -14323,6 +14514,7 @@ btn.style.color = '#66bb6a';
         }
     }
     
+    // 函数 setupCharacterCreatorListeners：请参考内部逻辑了解实现细节
     function setupCharacterCreatorListeners() {
         characterCreatorOverlay.querySelector('.modal-close-btn').addEventListener('click', () => characterCreatorOverlay.classList.remove('visible'));
         document.getElementById('creator-create-btn').addEventListener('click', () => openCreatorEditor());
@@ -14401,6 +14593,7 @@ btn.style.color = '#66bb6a';
         document.getElementById('creator-editor-view').classList.remove('hidden');
     }
 
+    // 函数 addFavorStage：请参考内部逻辑了解实现细节
     function addFavorStage(stage = { min: 0, max: 0, attitude: '', description: '' }) {
         const container = document.getElementById('favor-stages-container');
         const stageEl = document.createElement('div');
@@ -14459,6 +14652,7 @@ btn.style.color = '#66bb6a';
         await openCharacterCreator();
     }
 
+    // 函数 updateBranchingOptions：请参考内部逻辑了解实现细节
     function updateBranchingOptions(options) {
 const modalContent = branchingOptionsOverlay.querySelector('.modal-content');
 modalContent.innerHTML = '';
@@ -14518,6 +14712,7 @@ branchingOptionsOverlay.classList.remove('visible');
         renderAttributeAlignmentUI();
     }
 
+    // 函数 renderAttributeAlignmentUI：请参考内部逻辑了解实现细节
     function renderAttributeAlignmentUI() {
         document.getElementById('attribute-alignment-enabled-toggle').checked = attributeAlignmentConfig.enabled;
         const container = document.getElementById('alignment-rules-container');
@@ -14552,6 +14747,7 @@ branchingOptionsOverlay.classList.remove('visible');
         });
     }
 
+    // 函数 addAlignmentRule：请参考内部逻辑了解实现细节
     function addAlignmentRule() {
         attributeAlignmentConfig.rules.push({
             id: crypto.randomUUID(),
@@ -14561,6 +14757,7 @@ branchingOptionsOverlay.classList.remove('visible');
         renderAttributeAlignmentUI();
     }
 
+    // 函数 saveAttributeAlignmentConfig：请参考内部逻辑了解实现细节
     function saveAttributeAlignmentConfig() {
         attributeAlignmentConfig.enabled = document.getElementById('attribute-alignment-enabled-toggle').checked;
         const newRules = [];
@@ -14640,6 +14837,7 @@ branchingOptionsOverlay.classList.remove('visible');
         }
     }
     
+    // 函数 sortInventory：请参考内部逻辑了解实现细节
     function sortInventory() {
         const sortedItems = [...inventoryItems].sort((a, b) => {
             if (a.type < b.type) return -1;
@@ -14659,6 +14857,7 @@ branchingOptionsOverlay.classList.remove('visible');
         showDanmaku('储物袋已整理', 'player');
     }
 
+    // 函数 openMapSelection：请参考内部逻辑了解实现细节
     function openMapSelection() {
 if (!activeMapRenderer) {
 activeMapRenderer = new MapRenderer(
@@ -15301,6 +15500,7 @@ this.infoPanel.innerHTML = `<p>在地图上点击选择一个${this.isWorldMap ?
 }
 }
 }
+// 函数 showErrorReport：请参考内部逻辑了解实现细节
 function showErrorReport(errors, rawResponse) {
 const contentEl = document.getElementById('error-report-content');
 // 1. 清空旧内容
@@ -15380,11 +15580,13 @@ document.getElementById('workshop-selection-overlay').classList.remove('visible'
 const RECURSION_DEPTH = 4;
 const DISPLACEMENT_FACTOR = 0.35; 
 
+// 函数 seededRandom：请参考内部逻辑了解实现细节
 function seededRandom(seed) {
 let x = Math.sin(seed) * 10000;
 return x - Math.floor(x);
 }
 
+// 函数 subdivide：请参考内部逻辑了解实现细节
 function subdivide(p1, p2, recursionLevel, seed, outputPoints) {
 if (recursionLevel === 0) {
 outputPoints.push(p2);
@@ -15410,6 +15612,7 @@ subdivide(p1, mid, recursionLevel - 1, seed * 1.7, outputPoints);
 subdivide(mid, p2, recursionLevel - 1, seed * 2.3, outputPoints);
 }
 
+// 函数 generateNaturalBoundaryPoints：请参考内部逻辑了解实现细节
 function generateNaturalBoundaryPoints(points, seed = 1) {
 if (!points || points.length < 2) return [];
 
@@ -15448,6 +15651,7 @@ async function saveCustomMapColors(colors) {
 await dbSet(CUSTOM_MAP_COLORS_KEY, colors);
 }
 
+// 函数 hexToRgba：请参考内部逻辑了解实现细节
 function hexToRgba(hex, alpha = 1) {
 if (!/^#([A-Fa-f0-9]{3}){1,2}$/.test(hex)) {
 return `rgba(139, 69, 19, ${alpha})`; // 返回一个默认的棕色
@@ -15510,6 +15714,7 @@ await showCustomAlert('选中的项目已删除。');
 }
 }
 
+// 函数 openMapEditor：请参考内部逻辑了解实现细节
 function openMapEditor() {
 systemSettingsOverlay.classList.remove('visible');
 mapEditorState = {
@@ -15539,6 +15744,7 @@ const deleteSelectedBtn = document.getElementById('map-editor-delete-selected-bt
 deleteSelectedBtn.replaceWith(deleteSelectedBtn.cloneNode(true));
 document.getElementById('map-editor-delete-selected-btn').addEventListener('click', deleteSelectedMapItems);
 }
+// 函数 populateMapEditorLists：请参考内部逻辑了解实现细节
 function populateMapEditorLists() {
 const lists = {
 main_region: document.getElementById('main-region-list'),
@@ -15547,6 +15753,7 @@ poi: document.getElementById('poi-list'),
 };
 Object.values(lists).forEach(list => list.innerHTML = '');
 
+// 函数 createLi：请参考内部逻辑了解实现细节
 const createLi = (item, type) => {
 const li = document.createElement('li');
 li.dataset.type = type;
@@ -15632,6 +15839,7 @@ hiddenColorInput.value = selectedColor;
 const customColors = await getCustomMapColors();
 const allColors = [...RETRO_COLORS, ...customColors];
 
+// 函数 createSwatch：请参考内部逻辑了解实现细节
 const createSwatch = (color, isCustom = false) => {
 const swatch = document.createElement('div');
 swatch.className = 'retro-color-swatch';
@@ -15648,6 +15856,7 @@ swatch.classList.add('selected');
 });
 
 if (isCustom) {
+// 函数 handleDelete：请参考内部逻辑了解实现细节
 const handleDelete = async (e) => {
 e.preventDefault();
 if (await showCustomConfirm(`确定要删除这个自定义颜色 (${color}) 吗？`)) {
@@ -15699,6 +15908,7 @@ addSwatch.appendChild(colorInput);
 paletteContainer.appendChild(addSwatch);
 }
 
+// 函数 saveMapItem：请参考内部逻辑了解实现细节
 function saveMapItem() {
 if (!mapEditorState.currentEditingItem) return;
 
@@ -15755,6 +15965,7 @@ document.getElementById('map-editor-form-container').classList.add('hidden');
 mapEditorState.currentEditingItem = null;
 }
 
+// 函数 deleteMapItem：请参考内部逻辑了解实现细节
 function deleteMapItem() {
 if (!mapEditorState.currentEditingItem || !mapEditorState.currentEditingItem.id) return;
 
@@ -15771,6 +15982,7 @@ document.getElementById('map-editor-form-container').classList.add('hidden');
 mapEditorState.currentEditingItem = null;
 }
 
+// 函数 importMapData：请参考内部逻辑了解实现细节
 function importMapData() {
 const input = document.createElement('input');
 input.type = 'file';
@@ -15798,6 +16010,7 @@ reader.readAsText(file);
 input.click();
 }
 
+// 函数 exportMapData：请参考内部逻辑了解实现细节
 function exportMapData() {
 const dataStr = JSON.stringify(WORLD_MAP_DATA, null, 2);
 const dataBlob = new Blob([dataStr], {type: "application/json"});
@@ -15811,6 +16024,7 @@ document.body.removeChild(a);
 URL.revokeObjectURL(url);
 }
 
+// 函数 openBehaviorInteraction：请参考内部逻辑了解实现细节
 function openBehaviorInteraction() {
 stackedHandContainer.classList.remove('hidden');
 stackedHandContainer.classList.remove('expanded');
@@ -15818,6 +16032,7 @@ cardLibraryPanel.classList.add('hidden');
 interactionChoicePanel.classList.add('hidden');
 behaviorInteractionOverlay.classList.add('visible');
 }
+// 函数 closeBehaviorInteraction：请参考内部逻辑了解实现细节
 function closeBehaviorInteraction() {
 behaviorInteractionOverlay.classList.remove('visible');
 setTimeout(() => {
@@ -15828,6 +16043,7 @@ interactionChoicePanel.classList.add('hidden');
 }, 300); // 300ms 对应 overlay 的 transition 时间
 }
 
+// 函数 openCardLibrary：请参考内部逻辑了解实现细节
 function openCardLibrary(category) {
 stackedHandContainer.classList.add('hidden');
 cardLibraryPanel.classList.remove('hidden');
@@ -15924,6 +16140,7 @@ setTimeout(() => { card.dataset.isDragging = 'false'; }, 100);
 cardLibraryGrid.appendChild(card);
 });
 }
+// 函数 showInteractionChoicePanel：请参考内部逻辑了解实现细节
 function showInteractionChoicePanel(cardData) {
 cardLibraryPanel.classList.add('hidden');
 interactionChoicePanel.classList.remove('hidden');
@@ -16021,6 +16238,7 @@ await showCustomAlert(`导出预设失败: ${error.message}`);
 }
 }
 
+// 函数 handleImportPreset：请参考内部逻辑了解实现细节
 function handleImportPreset() {
 genericImportInput.onchange = async (e) => {
 const file = e.target.files[0];
@@ -16038,6 +16256,7 @@ if (!await showCustomConfirm('检测到开局预设文件。是否要导入？\n
 return;
 }
 
+// 函数 mergeData：请参考内部逻辑了解实现细节
 const mergeData = async (dbKey, importedItems) => {
 if (!importedItems || importedItems.length === 0) return 0;
 const currentItems = await dbGet(dbKey) || [];
@@ -16068,6 +16287,7 @@ reader.readAsText(file);
 };
 genericImportInput.click();
 }
+// 函数 openWorkshopKeyModal：请参考内部逻辑了解实现细节
 function openWorkshopKeyModal() {
 const keyInput = document.getElementById('workshop-key-input');
 keyInput.value = localStorage.getItem(WORKSHOP_KEY) || '';
@@ -16240,11 +16460,13 @@ if (countEl) countEl.textContent = 'N/A';
 }
 }
 
+// 函数 getWorkshopCache：请参考内部逻辑了解实现细节
 function getWorkshopCache(key) { 
 const cache = JSON.parse(localStorage.getItem(WORKSHOP_CACHE_KEY) || '{}');
 return cache[key];
 }
 
+// 函数 setWorkshopCache：请参考内部逻辑了解实现细节
 function setWorkshopCache(key, data) { 
 const cache = JSON.parse(localStorage.getItem(WORKSHOP_CACHE_KEY) || '{}');
 cache[key] = data;
@@ -16305,6 +16527,7 @@ console.error("获取工坊预设失败:", error);
 listEl.innerHTML = `<p style="text-align:center; color: #e57373;">获取失败: ${error.message}</p>`;
 }
 }
+// 函数 renderWorkshopPresets：请参考内部逻辑了解实现细节
 function renderWorkshopPresets(presets) {
 const listEl = document.getElementById('workshop-list');
 listEl.innerHTML = '';
@@ -16345,6 +16568,7 @@ btn.addEventListener('click', () => previewWorkshopItem(btn.dataset.id));
 });
 }
 
+// 函数 renderWorkshopPagination：请参考内部逻辑了解实现细节
 function renderWorkshopPagination(totalCount) {
 const paginationEl = document.getElementById('workshop-pagination');
 paginationEl.innerHTML = '';
@@ -16429,6 +16653,7 @@ if (mergeStrategy === null) return;
 
 const downloadedData = JSON.parse(workshopObject.presetData);
 
+// 函数 mergeAndSave：请参考内部逻辑了解实现细节
 const mergeAndSave = async (dbKey, importedItems, strategy) => {
 if (!importedItems || importedItems.length === 0) return { added: 0, updated: 0 };
 
@@ -16458,6 +16683,7 @@ return { added: addedCount, updated: updatedCount };
 
 let totalAdded = 0;
 let totalUpdated = 0;
+// 函数 processCategory：请参考内部逻辑了解实现细节
 const processCategory = async (dbKey, data) => {
 const result = await mergeAndSave(dbKey, data, mergeStrategy);
 totalAdded += result.added;
@@ -16510,6 +16736,7 @@ return;
 
 const config = categoryConfig[workshopCurrentCategory];
 
+// 函数 confirmUpload：请参考内部逻辑了解实现细节
 const confirmUpload = async (dataToUpload, fileName = null) => {
 let dataLength = 0;
 if (Array.isArray(dataToUpload)) {
@@ -16616,8 +16843,10 @@ contentEl.innerHTML = `<p style="text-align:center; color: #e57373;">加载预�
 }
 }
 
+// 函数 formatWorkshopDataForPreview：请参考内部逻辑了解实现细节
 function formatWorkshopDataForPreview(data, category) {
 let html = '';
+// 函数 createSection：请参考内部逻辑了解实现细节
 const createSection = (title, items, formatter) => {
 if (!items || items.length === 0) return '';
 return `<h5>${title} (${items.length})</h5><ul>${items.map(formatter).join('')}</ul>`;
